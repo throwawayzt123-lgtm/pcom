@@ -7,6 +7,7 @@ import { Portfolio } from "@/components/sections/portfolio";
 import { Process } from "@/components/sections/process";
 import { ServiceSpiral } from "@/components/sections/service-spiral";
 import { Services } from "@/components/sections/services";
+import { Showcase } from "@/components/sections/showcase";
 import { Stats } from "@/components/sections/stats";
 import { Testimonials } from "@/components/sections/testimonials";
 import { WhyUs } from "@/components/sections/why-us";
@@ -19,6 +20,7 @@ export default function Home() {
       <JsonLd />
       <Hero />
       <Stats />
+      <Showcase />
       <About />
       {SERVICES_LAYOUT !== "cards" && <ServiceSpiral />}
       {SERVICES_LAYOUT !== "spiral" && (

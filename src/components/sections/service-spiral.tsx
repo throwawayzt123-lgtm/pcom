@@ -3,11 +3,11 @@
 import { useLenis } from "lenis/react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/section-heading";
 import { SERVICES, SERVICES_INTRO } from "@/config/site";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useScene } from "@/hooks/use-scene";
 import { cn } from "@/lib/utils";
 
 const SpiralScene = dynamic(() => import("@/components/three/spiral-scene"), { ssr: false });
@@ -31,29 +31,9 @@ function Tags({ tags }: { tags: readonly string[] }) {
 export function ServiceSpiral() {
   const ref = useRef<HTMLElement>(null);
   const lenis = useLenis();
-  const reduced = useReducedMotion();
   const [card, setCard] = useState(0);
-  const [near, setNear] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const [flat, setFlat] = useState(false);
+  const { show, active, unsupported } = useScene(ref, "80%");
   const service = SERVICES[card];
-
-  // Load the 3D scene one screen ahead, and pause it whenever it is out of sight
-  useEffect(() => {
-    const section = ref.current;
-    if (!section || reduced) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        setNear(entry.isIntersecting);
-        if (!entry.isIntersecting) return;
-        if (document.createElement("canvas").getContext("webgl2")) setMounted(true);
-        else setFlat(true);
-      },
-      { rootMargin: "80% 0px" },
-    );
-    io.observe(section);
-    return () => io.disconnect();
-  }, [reduced]);
 
   const goTo = (index: number) => {
     const section = ref.current;
@@ -70,7 +50,7 @@ export function ServiceSpiral() {
       id="services"
       tabIndex={-1}
       aria-labelledby="services-title"
-      data-flat={flat || undefined}
+      data-flat={unsupported || undefined}
       style={{ "--cards": total } as CSSProperties}
       className="spiral dark relative bg-bg text-ink"
     >
@@ -80,7 +60,7 @@ export function ServiceSpiral() {
 
       <div className="spiral-stage sticky top-0 isolate h-svh overflow-hidden">
         <div aria-hidden="true" className="absolute inset-0">
-          {mounted && !reduced && <SpiralScene track={ref} active={near} onCard={setCard} />}
+          {show && <SpiralScene track={ref} active={active} onCard={setCard} />}
         </div>
 
         <p
@@ -97,7 +77,7 @@ export function ServiceSpiral() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-bg via-bg/80 to-transparent lg:hidden"
         />
 
-        <Container className="pointer-events-none absolute inset-0 flex flex-col justify-between pt-28 pb-8 md:pb-10">
+        <div className="pointer-events-none absolute inset-0 flex flex-col justify-between px-[var(--container-pad)] pt-28 pb-8 md:pb-10">
           <div className="flex items-start justify-between gap-4">
             <Eyebrow>{SERVICES_INTRO.eyebrow}</Eyebrow>
             <p aria-hidden="true" className="tnum font-mono text-sm whitespace-nowrap text-ink-muted">
@@ -111,9 +91,9 @@ export function ServiceSpiral() {
               <Tags tags={service.tags} />
             </div>
           </div>
-        </Container>
+        </div>
 
-        <ol className="absolute top-1/2 right-[var(--gutter)] hidden -translate-y-1/2 justify-items-end lg:grid">
+        <ol className="absolute top-1/2 right-[var(--container-pad)] hidden -translate-y-1/2 justify-items-end lg:grid">
           {SERVICES.map((s, i) => (
             <li key={s.short}>
               <button
@@ -142,7 +122,7 @@ export function ServiceSpiral() {
         <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => (
             <li key={s.art} className="grid content-start gap-4">
-              <Image src={s.art} alt="" width={1024} height={800} unoptimized className="w-full rounded-lg" />
+              <Image src={s.art} alt="" width={1360} height={800} unoptimized className="w-full rounded-lg" />
               <h3 className="text-xl font-bold">{s.title}</h3>
               <p className="text-ink-muted">{s.desc}</p>
               <Tags tags={s.tags} />

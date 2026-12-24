@@ -34,6 +34,12 @@ export const HERO = {
   marquee: ["$2M+ GMV", "50+ Brands", "1,000+ Creators", "4.5x ROAS", "15M+ Views"],
 } as const;
 
+/** Dark full-screen area with the 3D logo */
+export const SHOWCASE = {
+  title: ["We launch,", "manage and scale."],
+  text: "One team for your creators, content, LIVE selling and ads on TikTok Shop.",
+} as const;
+
 /** The hero ticker is a visual effect, not a data feed. `note` tells visitors so. */
 export const COUNTER = {
   start: 2_000_000,

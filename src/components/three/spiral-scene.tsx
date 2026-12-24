@@ -5,9 +5,9 @@ import { Suspense, useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
 import { SERVICES } from "@/config/site";
 
-const RADIUS = 2.6; // of the spiral
-const ARC = 0.9; // how much of the circle one card covers
-const ASPECT = 1.28; // card width / height (matches the artwork)
+const RADIUS = 3.4; // of the spiral
+const ARC = 0.92; // how much of the circle one card covers
+const ASPECT = 1.7; // card width / height (matches the artwork)
 const TURN = 1.25; // angle between neighbouring cards
 const PITCH = 1.5; // height between neighbouring cards
 const FOV = 30;
@@ -88,7 +88,9 @@ function Cards({ track, onCard }: SceneProps) {
 
     // Keep the front card a comfortable size on every screen shape
     const ratio = size.width / size.height;
-    const view = Math.max(CARD_H / 0.6, CARD_W / ((ratio < 1 ? 0.84 : 0.5) * ratio));
+    // Short, wide windows have room beside the card, so it may take more of the height
+    const tall = THREE.MathUtils.clamp(THREE.MathUtils.mapLinear(ratio, 1.6, 2.2, 0.56, 0.68), 0.56, 0.68);
+    const view = Math.max(CARD_H / tall, CARD_W / ((ratio < 1 ? 0.92 : 0.6) * ratio));
     camera.position.z = view / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)));
 
     // Before the section pins, the spiral rises from below; after that one card per scroll step
@@ -105,7 +107,7 @@ function Cards({ track, onCard }: SceneProps) {
       card.rotation.y = angle;
       card.position.y = -step * PITCH;
       const facing = (Math.cos(angle) + 1) / 2;
-      materials[i].uniforms.light.value = 0.07 + 0.93 * facing ** 1.4;
+      materials[i].uniforms.light.value = 0.07 + 0.93 * facing ** 2.4;
       card.renderOrder = facing; // far cards first
     });
     group.rotation.y = THREE.MathUtils.damp(group.rotation.y, pointer.x * 0.07, 4, delta);
