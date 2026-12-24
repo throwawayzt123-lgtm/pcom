@@ -4,14 +4,9 @@ import { Section } from "@/components/ui/section";
 import { SERVICES_INTRO } from "@/config/site";
 import { ServiceStack } from "./service-stack";
 
-export function Services() {
+export function Services({ id = "services" }: { id?: string }) {
   return (
-    <Section
-      id="services"
-      eyebrow={SERVICES_INTRO.eyebrow}
-      title={SERVICES_INTRO.title}
-      className="bg-surface"
-    >
+    <Section id={id} eyebrow={SERVICES_INTRO.eyebrow} title={SERVICES_INTRO.title} className="bg-surface">
       <ServiceStack />
     </Section>
   );

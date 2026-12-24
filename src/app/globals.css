@@ -492,3 +492,48 @@ html[data-defer] footer:not([data-ready]) {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- SERVICES SPIRAL ---- */
+.spiral {
+  --card-scroll: 75svh; /* scroll distance per card */
+  height: calc(100svh + (var(--cards) - 1) * var(--card-scroll));
+}
+.spiral-title {
+  font-size: min(8.8vw, 9rem); /* the longest name still fits */
+  @media (min-width: 1024px) {
+    font-size: min(7.6vw, 9rem);
+  }
+}
+.spiral-swap {
+  animation: spiral-swap 0.6s var(--ease-out-expo) both;
+}
+@keyframes spiral-swap {
+  from {
+    opacity: 0;
+    transform: translateY(35%);
+  }
+}
+.spiral-flat {
+  display: none;
+}
+/* No 3D (WebGL missing, no JavaScript or reduced motion): the same content as a plain grid */
+.spiral[data-flat] {
+  height: auto;
+  .spiral-stage {
+    display: none;
+  }
+  .spiral-flat {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .spiral {
+    height: auto;
+  }
+  .spiral-stage {
+    display: none;
+  }
+  .spiral-flat {
+    display: block;
+  }
+}

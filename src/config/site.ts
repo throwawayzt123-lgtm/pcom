@@ -87,15 +87,23 @@ export const ABOUT = {
   ],
 } as const;
 
+/** Which services section to show: "spiral" (3D), "cards" (stacking cards) or "both" to compare them. */
+export const SERVICES_LAYOUT: "spiral" | "cards" | "both" = "both";
+
 export const SERVICES_INTRO = {
   eyebrow: "What we do",
   title: ["Everything your", "TikTok Shop", "needs to grow."],
+  counter: "Service",
+  show: "Show service:",
 } as const;
 
 export const SERVICES = [
   {
     icon: "ri-store-2-line",
     image: "setup",
+    short: "Setup",
+    art: "/services/setup.webp",
+    tags: ["Seller Center", "Verification", "Store configuration"],
     title: "TikTok Shop Setup & Onboarding",
     desc: "Seller Center setup, verification and full store configuration.",
     metric: "Launch-ready",
@@ -103,6 +111,9 @@ export const SERVICES = [
   {
     icon: "ri-price-tag-3-line",
     image: "listing",
+    short: "Listings",
+    art: "/services/listing.webp",
+    tags: ["Titles", "Images", "Variants", "Search"],
     title: "Product Listing & Catalog Optimization",
     desc: "Search-optimised titles, images and variants that convert.",
     metric: "+45% search CTR",
@@ -110,6 +121,9 @@ export const SERVICES = [
   {
     icon: "ri-dashboard-3-line",
     image: "management",
+    short: "Management",
+    art: "/services/management.webp",
+    tags: ["Orders", "Inventory", "Customer service", "Shop health"],
     title: "Full Shop Management",
     desc: "Daily orders, inventory, customer service and shop health.",
     metric: "Always-on",
@@ -117,6 +131,9 @@ export const SERVICES = [
   {
     icon: "ri-user-star-line",
     image: "creators",
+    short: "Creators",
+    art: "/services/creators.webp",
+    tags: ["Recruiting", "Affiliates", "Creator content"],
     title: "Affiliate & Creator Marketing",
     desc: "Recruit and manage creators who sell your products through content.",
     metric: "500+ affiliates",
@@ -124,6 +141,9 @@ export const SERVICES = [
   {
     icon: "ri-rocket-2-line",
     image: "ads",
+    short: "Ads",
+    art: "/services/ads.webp",
+    tags: ["GMV Max", "Campaigns", "Scaling"],
     title: "TikTok Shop Ads & GMV Max",
     desc: "Performance campaigns that scale your best-performing content.",
     metric: "4.8x ROAS",
@@ -131,6 +151,9 @@ export const SERVICES = [
   {
     icon: "ri-movie-2-line",
     image: "video",
+    short: "Video",
+    art: "/services/video.webp",
+    tags: ["Short-form", "Scripts", "Sales hooks"],
     title: "Shoppable Video Content",
     desc: "Short-form videos scripted around proven sales hooks.",
     metric: "15M+ views",
@@ -138,6 +161,9 @@ export const SERVICES = [
   {
     icon: "ri-live-line",
     image: "live",
+    short: "LIVE",
+    art: "/services/live.webp",
+    tags: ["Planning", "Hosting", "Promotion"],
     title: "LIVE Shopping Management",
     desc: "Planned, hosted and promoted LIVE selling sessions.",
     metric: "3.2x conversion",
@@ -145,6 +171,9 @@ export const SERVICES = [
   {
     icon: "ri-line-chart-line",
     image: "analytics",
+    short: "Analytics",
+    art: "/services/analytics.webp",
+    tags: ["Reporting", "Roadmap", "Strategy"],
     title: "Analytics & Growth Strategy",
     desc: "Clear reporting and a data-backed growth roadmap.",
     metric: "Weekly reports",
